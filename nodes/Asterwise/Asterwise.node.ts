@@ -173,7 +173,7 @@ export class Asterwise implements INodeType {
 						name: 'Raw Request',
 						value: 'raw',
 						action: 'Call any endpoint',
-						description: 'Any of the 129 endpoints; see https://docs.asterwise.com',
+						description: 'Any of the 130 endpoints; see https://docs.asterwise.com',
 						routing: {
 							request: {
 								method: '={{ $parameter["method"] }}' as unknown as IHttpRequestMethods,
