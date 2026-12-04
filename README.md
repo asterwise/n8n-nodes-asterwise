@@ -33,7 +33,7 @@ Schedule Trigger (every day 06:00) → Asterwise (Panchanga, date `{{ $today.toF
 
 ## Accuracy
 
-Every Asterwise position is computed with the Swiss Ephemeris and [checked against NASA JPL Horizons](https://asterwise.com/accuracy/): 80 positions from 1950 to 2050, median difference 0.050 arcseconds, raw data and script published.
+Every Asterwise position is computed with Asterwise Ephemeris, our own engine on NASA JPL DE440, and [checked against NASA JPL Horizons](https://asterwise.com/accuracy/): 80 positions from 1950 to 2050, median difference 0.050 arcseconds, raw data and script published.
 
 ## Develop
 
