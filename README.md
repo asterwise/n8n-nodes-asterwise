@@ -1,6 +1,6 @@
 # n8n-nodes-asterwise
 
-An [n8n](https://n8n.io) community node for the [Asterwise](https://asterwise.com) astrology API. Vedic and Western natal charts, kundali matching with Rajju and Vedha reported as vetoes, daily panchanga, numerology, and a raw-request operation for any of the 132 endpoints. Usable as a tool by n8n AI agents.
+An [n8n](https://n8n.io) community node for the [Asterwise](https://asterwise.com) astrology API. Vedic and Western natal charts, kundali matching with the Rajju and Vedha checks shown beside the score, daily panchanga, numerology, and a raw-request operation for any of the 132 endpoints. Usable as a tool by n8n AI agents.
 
 ## Install
 
@@ -25,7 +25,7 @@ Then create an **Asterwise API** credential with a key from [asterwise.com/dashb
 
 Birthplaces are plain text; the API geocodes them and resolves the time zone. Leave the time empty when it is unknown and the API casts a sunrise chart, flagging `birth_time_provided: false` in the response.
 
-The matchmaking output carries `classical_vetoes` next to `total_score`. Rajju or Vedha between the two Moon nakshatras is a stop in the classical method, not a point deduction, so a 30/36 with Rajju present is not a good match. Background: [Rajju and Vedha as hard vetoes](https://asterwise.com/blog/rajju-vedha-hard-vetoes/).
+The matchmaking output carries `classical_vetoes` next to `total_score`. Rajju and Vedha are South Indian porutham checks: they are shown beside the score and never change it. Each has `present` and `counted`. They follow Kalaprakasika (1917), whose sign-lord exception can set them aside, and `exception` names the one that held. `has_veto` is true only when a check still counts. Background: [Rajju and Vedha in kundli matching](https://asterwise.com/blog/rajju-vedha-kundli-matching/).
 
 ## Example: WhatsApp-style daily panchanga
 

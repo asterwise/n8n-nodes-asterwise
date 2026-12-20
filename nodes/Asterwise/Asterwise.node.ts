@@ -73,7 +73,7 @@ export class Asterwise implements INodeType {
 		version: 1,
 		subtitle: '={{ $parameter["operation"] + ": " + $parameter["resource"] }}',
 		description:
-			'Vedic and Western astrology from the Asterwise API: natal charts, kundali matching with Rajju and Vedha vetoes, panchanga, numerology, or any endpoint',
+			'Vedic and Western astrology from the Asterwise API: natal charts, kundali matching with Rajju and Vedha checks, panchanga, numerology, or any endpoint',
 		defaults: { name: 'Asterwise' },
 		usableAsTool: true,
 		inputs: [NodeConnectionTypes.Main],
@@ -115,7 +115,7 @@ export class Asterwise implements INodeType {
 						name: 'Matchmaking (Kundali Milan)',
 						value: 'matchmaking',
 						action: 'Match two people',
-						description: 'Ashtakoot score out of 36 with Rajju and Vedha as separate vetoes',
+						description: 'Ashtakoot score out of 36, with the Rajju and Vedha checks beside it',
 						routing: { request: { method: 'POST', url: '/v1/astro/matchmaking' } },
 					},
 					{
