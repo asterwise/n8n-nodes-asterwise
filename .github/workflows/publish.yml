@@ -6,15 +6,29 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    # The "npm" environment only accepts v* tags and waits for an approval from
+    # the asterwise account before anything is published.
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/n8n-nodes-asterwise
     permissions:
       contents: read
-      id-token: write   # npm trusted publishing (OIDC), configured after the first manual publish
+      id-token: write   # npm trusted publishing (OIDC); no token stored
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
           registry-url: "https://registry.npmjs.org"
+      - name: Tag must match the package version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          pkg="$(node -p "require('./package.json').version")"
+          echo "tag=$tag package.json=$pkg"
+          if [ "$tag" != "$pkg" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $pkg"
+            exit 1
+          fi
       - run: npm install -g npm@latest
       - run: npm ci --no-audit --no-fund
       - run: npm run build && npm test
